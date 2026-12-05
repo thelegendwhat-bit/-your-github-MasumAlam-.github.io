@@ -125,7 +125,6 @@
         <header class="section-head reveal">
           <p class="eyebrow">Research &amp; projects</p>
           <h2>What I've worked on</h2>
-          <p class="section-intro">Three years of simulation work on flows with particles, droplets and moving bodies, plus the naval architecture projects that got me started.</p>
         </header>
 
         <!-- Microswimmers (featured) -->
@@ -137,7 +136,7 @@
                   <img src="assets/swimmer-schematic.png" width="1200" height="347" loading="lazy"
                        alt="Schematics of the two swimmers. Left: Purcell's three-link swimmer, three links in a row joined by two hinges with angles Omega 1 and Omega 2. Right: the TASH swimmer, two arms and a central link meeting at a single hinge J, with arm angles phi 1 and phi 2.">
                 </a>
-                <figcaption>Purcell's three-link swimmer (left) and our TASH design (right): the same three links, joined in a row or at one hinge.</figcaption>
+                <figcaption>Purcell's three-link swimmer (left) and our TASH design (right). Purcell's three-link is redesigned to have one less hinge joint. </figcaption>
               </figure>
               <dl class="art-stats">
                 <div><dt>1.9×</dt><dd>faster turning than Purcell's swimmer at equal power, with optimized strokes</dd></div>
@@ -153,9 +152,9 @@
               <span>Kansas State University</span>
             </div>
             <h3>Controllable microswimmers in Stokes and Navier–Stokes flow</h3>
-            <p>At the scale of bacteria, water behaves like thick syrup: a swimmer stops the moment it stops moving, and it can travel only through a cycle of shape changes that does not simply retrace itself. I study how small jointed swimmers should be built and how they should move their joints. My work compares Purcell's three-link swimmer, the classic model, with a three-arm single-hinge (TASH) design of our own.</p>
+            <p>At the scale of bacteria, water behaves like thick syrup. A swimmer stops the moment it stops moving, and it can travel only through a cycle of shape changes that does not simply retrace itself. I study how small jointed swimmers should be built and how they should move their joints. My work compares Purcell's three-link swimmer, the classic model, with a three-arm single-hinge (TASH) design of our own.</p>
             <ul class="points">
-              <li>Derived the equations of motion from resistive force theory and solved them in Python with an adaptive high-order integrator (DOP853). Verified the solver against published results for Purcell's swimmer near a wall, and by reproducing Becker, Koehler &amp; Stone (2003) and Tam &amp; Hosoi (2007) in full.</li>
+              <li>Derived the equations of motion from resistive force theory and solved them in Python with an adaptive high-order integrator (DOP853). Verified the solver against published results for Purcell's swimmer near a wall, and by reproducing Becker, Koehler &amp; Stone (2003) and Tam &amp; Hosoi (2007)</li>
               <li>Showed the TASH design is locally controllable using Lie brackets (rank 5 at second order) and mapped net displacement and rotation per gait cycle in shape space.</li>
               <li>Found that joining the links at one hinge makes TASH a far better turner and a weaker straight swimmer than Purcell's design.</li>
               <li>Designed the 3D swimmer in SolidWorks and built FSI models in COMSOL Multiphysics and Ansys Fluent. Geometry optimization raised propulsive efficiency by <strong>25%</strong>.</li>
@@ -163,7 +162,7 @@
             </ul>
             <p class="outcome">Presented at the APS Division of Fluid Dynamics Annual Meeting, November 2026. Manuscript with Dr. Mingjun Wei in preparation.</p>
             <ul class="tags">
-              <li>Python</li><li>Resistive force theory</li><li>Geometric mechanics</li><li>COMSOL</li><li>Ansys Fluent</li><li>SolidWorks</li><li>Reinforcement learning</li>
+              <li>Computation Fluid Dynamics</li><li>Python</li><li>Resistive force theory</li><li>Geometric mechanics</li><li>COMSOL</li><li>Ansys Fluent</li><li>SolidWorks</li><li>Machine Learning</li><li>Reinforcement learning</li>
             </ul>
             <a class="more-link" href="#swimmer-details">See the swimmers in motion <span aria-hidden="true">↓</span></a>
           </div>
@@ -185,11 +184,11 @@
               <video class="dd-video" src="assets/swimmer-turning.mp4" poster="assets/swimmer-turning-poster.jpg"
                      width="1600" height="800" muted loop playsinline controls preload="none"
                      aria-label="Animation of TASH and Purcell's swimmer each performing its best turning stroke at the same power. TASH turns 33 degrees per cycle and Purcell's swimmer 9.3 degrees."></video>
-              <figcaption>Best turning strokes at equal power, on the same clock and scale. TASH (left) turns 33.0° per cycle, Purcell's swimmer (right) 9.3°. The insets trace each stroke in shape space.</figcaption>
+              <figcaption>Best turning strokes at equal power on same scale. TASH (left) turns 33.0° per cycle, Purcell's swimmer (right) 9.3°. The insets trace each stroke in shape space.</figcaption>
             </figure>
             <div class="dd-text">
               <h4>A better turner, a weaker straight swimmer</h4>
-              <p>TASH keeps everything about Purcell's swimmer (shape space, total length, drag law and joint limits) but joins the three links at a single hinge. The central link removes one of Purcell's two mirror symmetries, and that changes how the swimmer turns and travels.</p>
+              <p>We keeps everything about Purcell's swimmer (shape space, total length, drag law and joint limits) in TASH for comparison, but join the three links at a single hinge. The central link removes one of Purcell's two mirror symmetries, and that changes how the swimmer turns and travels.</p>
               <ul class="points">
                 <li>A small stroke turns TASH in proportion to the area it encloses in shape space, at second order in stroke size. Purcell's swimmer turns only at third order. For straight swimming the orders are reversed.</li>
                 <li>Under the classic square stroke, the net motion of TASH is a pure rotation about a pole on its symmetry axis. Its hinge travels 1.42 times as far per stroke as Purcell's swimmer, while its centroid travels 0.83 times as far.</li>
@@ -204,16 +203,16 @@
               <video class="dd-video" src="assets/swimmer-optimal-stroke.mp4" poster="assets/swimmer-optimal-stroke-poster.jpg"
                      width="1600" height="1024" muted loop playsinline controls preload="none"
                      aria-label="Animation comparing the most efficient stroke of Purcell's swimmer with the best square stroke at the same power. The optimized stroke is 69 percent more efficient."></video>
-              <figcaption>The most efficient stroke (top, E&nbsp;=&nbsp;0.0131) against the best Purcell square (bottom, E&nbsp;=&nbsp;0.0077) at the same power. The insets show each stroke in the plane of the two hinge angles.</figcaption>
+              <figcaption>The most efficient stroke (top, E&nbsp;=&nbsp;0.0131) against the Purcell baseline square gait (bottom, E&nbsp;=&nbsp;0.0077) at the same power. The insets show each stroke in the plane of the two hinge angles.</figcaption>
             </figure>
             <div class="dd-text">
               <h4>Reproducing the optimal strokes of Purcell's swimmer</h4>
-              <p>Before trusting new results, I reproduced the two papers they build on: Becker, Koehler &amp; Stone, who worked out how Purcell's swimmer moves, and Tam &amp; Hosoi, who found its optimal strokes.</p>
+              <p>I reproduced the two papers they build on: Becker, Koehler &amp; Stone, who worked out how Purcell's swimmer moves, and Tam &amp; Hosoi, who found its optimal strokes.</p>
               <ul class="points">
                 <li>Implemented Cox's slender-body model with the link-to-link interactions (Gauss quadrature, with a Duffy transform at the hinges) and integrated strokes spectrally. Results agree with an independent DOP853 integration to 10 digits.</li>
                 <li>Optimized the stroke and the link ratio with BFGS over the paper's Fourier series, and cross-checked the optima with a purely geometric description of the stroke.</li>
                 <li>Reproduced every quoted number, including the maximum efficiency (0.01307 against 0.0130 published, at link ratio η&nbsp;=&nbsp;0.748) and the <strong>69%</strong> gain over the best Purcell square.</li>
-                <li>Documented where the published results differ, such as the one-term Fourier stroke, which falls 1.84% short of the optimum rather than "within 1%".</li>
+                <li>Documented where the published results differ, such as the one-term Fourier stroke, which falls 1.84% short of the optimum.</li>
               </ul>
               <ul class="dd-links">
                 <li><a href="https://doi.org/10.1103/PhysRevLett.98.068105" target="_blank" rel="noopener">Tam &amp; Hosoi, Phys. Rev. Lett. 98, 068105 (2007)</a></li>
@@ -228,7 +227,7 @@
               <video class="dd-video" src="assets/swimmer-rl-gaits.mp4" poster="assets/swimmer-rl-gaits-poster.png"
                      width="1000" height="840" muted loop playsinline controls preload="none"
                      aria-label="Animation of eight swimmers that learned their gaits: 3, 4, 5 and 6 links, moving one hinge per action (left column) or several hinges per action (right column). The several-hinge swimmers with more links travel farthest."></video>
-              <figcaption>Gaits learned by Q-learning for 3 to 6 links, on one clock. Left: one hinge moves per action. Right: several hinges may move together. Red joints are swinging, + marks the centroid, and V is the swimming speed.</figcaption>
+              <figcaption>Gaits learned by Q-learning for 3 to 6 links, on one clock. Left: one hinge moves per action. Right: several hinges may move together. Red joints denote which hinge is active at that particular time, gray line represents the movement of the centroid, and V is the swimming speed.</figcaption>
             </figure>
             <div class="dd-text">
               <h4>Multi-link swimmers that learn their own gaits</h4>
@@ -237,7 +236,7 @@
                 <li>Built the N-link resistive force theory model and tabulated the motion of every shape and action once (DOP853, relative tolerance 10<sup>−12</sup>), so 100 learning trials per case run in about ten minutes. Independent physics checks agree to 10<sup>−13</sup> or better.</li>
                 <li>Compared two kinds of action: one hinge at a time, or several at once. With one hinge, speed levels off near 0.0098 as links are added. With several, it more than doubles, from 0.0076 at 3 links to 0.0170 at 6.</li>
                 <li>Reproduced the published speeds of all eight swimmers to within 0.5%. A three-link swimmer finds Purcell's stroke after a median of 5 actions.</li>
-                <li>Showed why longer swimmers learn less consistently: the reward depends on the body's orientation, which the learner cannot see. Resetting the pose every 50 actions makes the published gait win 95 to 100 of 100 trials in seven of the eight cases.</li>
+                <li>Showed why longer swimmers learn less consistently: the reward depends on the body's orientation, which the learner cannot see. </li>
               </ul>
               <ul class="dd-links">
                 <li><a href="https://doi.org/10.1063/5.0140662" target="_blank" rel="noopener">Qin, Zou, Zhu &amp; Pak, Phys. Fluids 35, 032003 (2023)</a></li>
@@ -278,10 +277,10 @@
               <h3>Spray characterization of aerosol delivery systems</h3>
               <ul class="points">
                 <li>Simulated spray plumes from two commercial nozzles in Ansys Fluent with the Discrete Phase Model (Lagrangian droplet tracking) on a 2D axisymmetric domain.</li>
-                <li>Matched the measured ~410&nbsp;Pa centerline dynamic pressure from published experiments. A mesh study (7,500 vs. 16,000 cells) traced the remaining radial mismatch to the droplet dispersion model, not resolution.</li>
+                <li>Matched the measured ~410&nbsp;Pa centerline dynamic pressure from published experiments. Did a mesh study (7,500 vs. 16,000 cells) to test mesh independence test of the simulation model.</li>
                 <li>Compared droplet size and mass deposition at four operating pressures and found the setting with <strong>15%</strong> more uniform deposition.</li>
               </ul>
-              <ul class="tags"><li>Ansys Fluent</li><li>DPM</li><li>Euler–Lagrange</li><li>LaTeX report</li></ul>
+              <ul class="tags"><li>Ansys Fluent</li><li>DPM</li><li>Euler–Lagrange</li><li>Multiphase flow</li></ul>
             </div>
           </article>
 
@@ -312,7 +311,7 @@
                 <li>Deep-water sites produced <strong>30%</strong> more voltage than shallow ones, and July produced <strong>56%</strong> more than January, peaking at 935.9&nbsp;mV.</li>
                 <li>Led to a conference paper and a poster at ICME 2023.</li>
               </ul>
-              <ul class="tags"><li>MATLAB</li><li>Simulink</li><li>Ocean wave data</li></ul>
+              <ul class="tags"><li>MATLAB</li><li>Simulink</li><li>Data Analysis</li></ul>
             </div>
           </article>
 
@@ -348,7 +347,7 @@
                 <li>Drew the general arrangement, lines plan, shell expansion, scantlings, and engine and propeller drawings. Checked IMO intact stability and ran a structural model in Abaqus.</li>
                 <li>Optimizing the main dimensions cut the estimated build cost by about <strong>8%</strong>. 3D-printed a scale model.</li>
               </ul>
-              <ul class="tags"><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li><li>Abaqus</li></ul>
+              <ul class="tags"><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li><li>Abaqus</li>li>Code Design</li>li>3D printing</li></ul>
             </div>
           </article>
 
@@ -562,7 +561,7 @@
           </div>
           <div class="skill-group reveal">
             <h3>Design</h3>
-            <ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li></ul>
+            <ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li></li><li>Autodesk Revit</li></ul>
           </div>
           <div class="skill-group reveal">
             <h3>Laboratory</h3>
@@ -611,7 +610,7 @@
           <div>
             <p class="eyebrow">Contact</p>
             <h2>Let's talk</h2>
-            <p>I'm glad to hear about Ph.D. openings, research collaborations, or anything on CFD and fluid–structure interaction. Email is the fastest way to reach me.</p>
+            <p>I'm glad to hear about Ph.D. openings and research collaborations. I am open to learning experimental techniques too, if needed. Email is the fastest way to reach me.</p>
           </div>
           <ul class="contact-list">
             <li>
