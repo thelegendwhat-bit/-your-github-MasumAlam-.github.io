@@ -47,6 +47,66 @@
     revealEls.forEach((el) => ro.observe(el));
   }
 
+  /* ---------- Tabbed deep dive (microswimmers) ----------
+     Without JavaScript every panel shows, stacked. With it, one panel
+     shows at a time and its animation plays only while on screen.      */
+  document.querySelectorAll('.deep-dive').forEach((dd) => {
+    const tabs = [...dd.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const onScreen = new Map();
+
+    const syncMedia = () => {
+      panels.forEach((panel) => {
+        const active = !panel.hidden;
+        panel.querySelectorAll('video').forEach((v) => {
+          const shouldPlay = active && onScreen.get(v) && !reduceMotion.matches && !document.hidden && !v.dataset.userPaused;
+          if (shouldPlay && v.paused) { v.muted = true; v.play().catch(() => {}); }
+          else if (!shouldPlay && !v.paused) v.pause();
+        });
+      });
+    };
+
+    const select = (i, focus) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      syncMedia();
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); select(to, true); }
+      });
+    });
+
+    // Remember when a visitor pauses a clip so it is not restarted for them.
+    const panelHidden = (v) => v.closest('[role="tabpanel"]').hidden;
+    dd.querySelectorAll('video').forEach((v) => {
+      v.addEventListener('pause', () => {
+        if (onScreen.get(v) && !panelHidden(v) && !document.hidden) v.dataset.userPaused = '1';
+      });
+      v.addEventListener('play', () => { delete v.dataset.userPaused; });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => onScreen.set(en.target, en.isIntersecting));
+        syncMedia();
+      }, { threshold: 0.35 });
+      dd.querySelectorAll('video').forEach((v) => io.observe(v));
+    }
+    document.addEventListener('visibilitychange', syncMedia);
+
+    select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), false);
+  });
+
   /* ---------- Hero: tracer particles in flow past a cylinder ----------
      Potential flow around a cylinder (uniform stream + doublet), with a
      small travelling-wave perturbation behind it to suggest a wake.     */
