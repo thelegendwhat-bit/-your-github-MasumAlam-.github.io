@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -67,7 +67,7 @@
           <p class="status"><span class="pulse" aria-hidden="true"></span>Applying to Ph.D. programs for Fall 2027</p>
           <h1>Masum Alam</h1>
           <p class="role">M.Sc. Mechanical Engineering · Kansas State University</p>
-          <p class="lede">I havae extensive experience in CAD modeling, Structure-Fluid interaction simulation, Particle flow simulation, Analytical Modeling with low Reynolds number, and Stokes flow. I have 2 years of industry experience working as a fire safety engineer, CAD designer, and industrial trainee at Chittagong Shipyard. Currently working as a Research Assistant at Kansas State University, working on microswimmer dynamic analysis.  S</p>
+          <p class="lede">I build computational models of fluids and the bodies that move through them, from microswimmers in Stokes flow to spray droplets and ship hulls.</p>
           <div class="actions">
             <a class="btn btn-primary" href="mailto:masum@ksu.edu">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
@@ -91,9 +91,9 @@
       <div class="container about-grid">
         <div class="about-text reveal">
           <p class="eyebrow">About</p>
-          <h2>Always excited to learn new Things and pursue innovative research</h2>
-          <p>I'm a master's student in Mechanical Engineering at Kansas State University in the Department of Mechanical and Nuclear Engineering. My research is in computational fluid dynamics. My primary research is microswimmer motion dynamic analysis in very highly viscous fluid (low Re). </p>
-          <p> I derive their equations of motion, write the solvers in Python, run fluid–structure interaction simulations in COMSOL and Ansys Fluent, and use machine learning to search for better swimming gaits. In summer 2026 I also modeled spray plumes from commercial nozzles on a USDA-funded project.</p>
+          <h2>Simulation first, validation always</h2>
+          <p>I'm a master's student in Mechanical Engineering at Kansas State University, where I work with Dr.&nbsp;Mingjun Wei in the Department of Mechanical and Nuclear Engineering. My research is computational fluid dynamics: I model flows that carry particles, droplets and moving bodies, and I check each model against published data before I trust what it says.</p>
+          <p>Right now that means NSF-funded work on microswimmers, small jointed swimmers that move through fluid where viscosity dominates and inertia barely matters. I derive their equations of motion, write the solvers in Python, run fluid–structure interaction simulations in COMSOL and Ansys Fluent, and use machine learning to search for better swimming gaits. In summer 2026 I also modeled spray plumes from commercial nozzles on a USDA-funded project.</p>
           <p>I came to fluid mechanics through ships. My B.Sc. is in Naval Architecture and Marine Engineering from BUET in Dhaka, where I simulated flow around a container ship hull, designed a 1,500&nbsp;TEU vessel, and wrote a thesis on harvesting wave energy with a piezoelectric buoy. Between degrees I spent a year as a fire safety engineer in Bangladesh.</p>
 
           <h3 class="sub">Research interests</h3>
@@ -103,8 +103,7 @@
             <li>Low-Reynolds-number locomotion</li>
             <li>Droplet-laden &amp; multiphase flows</li>
             <li>Reduced-order modeling</li>
-            <li>Machine learning </li>
-            <li>Dynamics and Optimization </li>
+            <li>Machine learning for fluids</li>
           </ul>
         </div>
 
@@ -112,6 +111,7 @@
           <div class="avatar" aria-hidden="true">MA</div>
           <dl>
             <div><dt>Now</dt><dd>M.Sc. Mechanical Engineering, Kansas State University</dd></div>
+            <div><dt>Advisor</dt><dd>Dr. Mingjun Wei</dd></div>
             <div><dt>GPA</dt><dd>4.00 / 4.00</dd></div>
             <div><dt>Funding</dt><dd>NSF CBET 2328027</dd></div>
             <div><dt>Graduating</dt><dd>April 2027</dd></div>
@@ -130,41 +130,24 @@
           <p class="section-intro">Three years of simulation work on flows with particles, droplets and moving bodies, plus the naval architecture projects that got me started.</p>
         </header>
 
-        <!-- Featured -->
-        <article class="project featured reveal">
-          <figure class="project-art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Diagram of a three-link microswimmer with joint angles and its curved path">
-              <g class="ill-faint">
-                <path d="M0 40 C 80 32, 160 48, 320 38" />
-                <path d="M0 70 C 90 62, 170 80, 320 68" />
-                <path d="M0 160 C 90 152, 170 170, 320 158" />
-                <path d="M0 186 C 80 180, 180 194, 320 184" />
-              </g>
-              <path class="ill-path" d="M28 150 C 80 132, 120 150, 170 138 S 260 112, 300 84" />
-              <path class="ill-arrowhead" d="M300 84 l-10 1 l5 8 z" />
-              <g class="ill-swimmer">
-                <line x1="92" y1="112" x2="140" y2="90" class="arm" />
-                <line x1="140" y1="90" x2="196" y2="92" class="body" />
-                <line x1="196" y1="92" x2="240" y2="116" class="arm" />
-                <circle cx="140" cy="90" r="5.5" class="joint" />
-                <circle cx="196" cy="92" r="5.5" class="joint" />
-              </g>
-              <g class="ill-angle">
-                <path d="M118 90 A 22 22 0 0 0 120 99" />
-                <path d="M218 92 A 22 22 0 0 1 216 102" />
-                <text x="104" y="84">θ₁</text>
-                <text x="222" y="86">θ₂</text>
-              </g>
-              <text class="ill-label" x="28" y="172">net displacement per gait cycle</text>
-            </svg>
-            <figcaption>
+        <!-- Microswimmers (featured) -->
+        <article class="project featured reveal" id="microswimmers">
+          <div class="project-art">
+            <div class="art-sticky">
+              <figure class="shot">
+                <a href="assets/swimmer-schematic.png" target="_blank" rel="noopener">
+                  <img src="assets/swimmer-schematic.png" width="1200" height="347" loading="lazy"
+                       alt="Schematics of the two swimmers. Left: Purcell's three-link swimmer, three links in a row joined by two hinges with angles Omega 1 and Omega 2. Right: the TASH swimmer, two arms and a central link meeting at a single hinge J, with arm angles phi 1 and phi 2.">
+                </a>
+                <figcaption>Purcell's three-link swimmer (left) and our TASH design (right): the same three links, joined in a row or at one hinge.</figcaption>
+              </figure>
               <dl class="art-stats">
-                <div><dt>+25%</dt><dd>propulsive efficiency after geometry optimization</dd></div>
-                <div><dt>2</dt><dd>swimmer designs: Purcell's three-link and our TASH</dd></div>
+                <div><dt>1.9×</dt><dd>faster turning than Purcell's swimmer at equal power, with optimized strokes</dd></div>
+                <div><dt>+25%</dt><dd>propulsive efficiency after geometry optimization in FSI simulations</dd></div>
                 <div><dt>Rank 5</dt><dd>local controllability of TASH from second-order Lie brackets</dd></div>
               </dl>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
           <div class="project-body">
             <div class="project-meta">
               <span class="badge">NSF CBET 2328027</span>
@@ -172,19 +155,98 @@
               <span>Kansas State University</span>
             </div>
             <h3>Controllable microswimmers in Stokes and Navier–Stokes flow</h3>
-            <p>How should a small jointed swimmer be shaped, and how should it move its joints, to travel efficiently through viscous fluid? I study Purcell's three-link swimmer and a new three-arm single-hinge (TASH) design of our own.</p>
+            <p>At the scale of bacteria, water behaves like thick syrup: a swimmer stops the moment it stops moving, and it can travel only through a cycle of shape changes that does not simply retrace itself. I study how small jointed swimmers should be built and how they should move their joints. My work compares Purcell's three-link swimmer, the classic model, with a three-arm single-hinge (TASH) design of our own.</p>
             <ul class="points">
-              <li>Derived the equations of motion from resistive force theory and solved them in Python with an adaptive high-order integrator (DOP853). Verified the solver by reproducing published results for Purcell's swimmer near a wall.</li>
+              <li>Derived the equations of motion from resistive force theory and solved them in Python with an adaptive high-order integrator (DOP853). Verified the solver against published results for Purcell's swimmer near a wall, and by reproducing Becker, Koehler &amp; Stone (2003) and Tam &amp; Hosoi (2007) in full.</li>
               <li>Showed the TASH design is locally controllable using Lie brackets (rank 5 at second order) and mapped net displacement and rotation per gait cycle in shape space.</li>
+              <li>Found that joining the links at one hinge makes TASH a far better turner and a weaker straight swimmer than Purcell's design.</li>
               <li>Designed the 3D swimmer in SolidWorks and built FSI models in COMSOL Multiphysics and Ansys Fluent. Geometry optimization raised propulsive efficiency by <strong>25%</strong>.</li>
-              <li>Wrote a CFD code and a reinforcement learning model in Python that predicts optimized swimming gaits.</li>
+              <li>Wrote a CFD code and reinforcement learning models in Python. In the latter, swimmers with 3 to 6 links learn their own gaits.</li>
             </ul>
-            <p class="outcome">Presented at the APS Division of Fluid Dynamics Annual Meeting, November 2026.</p>
+            <p class="outcome">Presented at the APS Division of Fluid Dynamics Annual Meeting, November 2026. Manuscript with Dr. Mingjun Wei in preparation.</p>
             <ul class="tags">
-              <li>Python</li><li>COMSOL</li><li>Ansys Fluent</li><li>SolidWorks</li><li>Reinforcement learning</li>
+              <li>Python</li><li>Resistive force theory</li><li>Geometric mechanics</li><li>COMSOL</li><li>Ansys Fluent</li><li>SolidWorks</li><li>Reinforcement learning</li>
             </ul>
+            <a class="more-link" href="#swimmer-details">See the swimmers in motion <span aria-hidden="true">↓</span></a>
           </div>
         </article>
+
+        <!-- Microswimmers: animations and details -->
+        <div class="deep-dive reveal" id="swimmer-details">
+          <div class="dd-head">
+            <h3>Microswimmers in motion</h3>
+            <div class="dd-tabs" role="tablist" aria-label="Parts of the microswimmer project">
+              <button type="button" role="tab" id="dd-tab-tash" aria-controls="dd-tash" aria-selected="true">TASH vs. Purcell</button>
+              <button type="button" role="tab" id="dd-tab-optimal" aria-controls="dd-optimal" aria-selected="false" tabindex="-1">Optimal strokes</button>
+              <button type="button" role="tab" id="dd-tab-rl" aria-controls="dd-rl" aria-selected="false" tabindex="-1">Learning to swim</button>
+            </div>
+          </div>
+
+          <section class="dd-panel" id="dd-tash" role="tabpanel" aria-labelledby="dd-tab-tash">
+            <figure class="dd-media">
+              <video class="dd-video" src="assets/swimmer-turning.mp4" poster="assets/swimmer-turning-poster.jpg"
+                     width="1600" height="800" muted loop playsinline controls preload="none"
+                     aria-label="Animation of TASH and Purcell's swimmer each performing its best turning stroke at the same power. TASH turns 33 degrees per cycle and Purcell's swimmer 9.3 degrees."></video>
+              <figcaption>Best turning strokes at equal power, on the same clock and scale. TASH (left) turns 33.0° per cycle, Purcell's swimmer (right) 9.3°. The insets trace each stroke in shape space.</figcaption>
+            </figure>
+            <div class="dd-text">
+              <h4>A better turner, a weaker straight swimmer</h4>
+              <p>TASH keeps everything about Purcell's swimmer (shape space, total length, drag law and joint limits) but joins the three links at a single hinge. The central link removes one of Purcell's two mirror symmetries, and that changes how the swimmer turns and travels.</p>
+              <ul class="points">
+                <li>A small stroke turns TASH in proportion to the area it encloses in shape space, at second order in stroke size. Purcell's swimmer turns only at third order. For straight swimming the orders are reversed.</li>
+                <li>Under the classic square stroke, the net motion of TASH is a pure rotation about a pole on its symmetry axis. Its hinge travels 1.42 times as far per stroke as Purcell's swimmer, while its centroid travels 0.83 times as far.</li>
+                <li>With optimized strokes inside the joint limit, TASH turns <strong>1.9×</strong> faster at equal power with <strong>3.5×</strong> the turning efficiency, on a circle of radius 0.08 body lengths. Its best straight stroke reaches 0.17 of Purcell's efficiency.</li>
+              </ul>
+              <p class="dd-note">Methods: resistive force theory, the geometric theory of swimming, and the framework of Becker, Koehler &amp; Stone. Manuscript in preparation (M. Alam and M. Wei).</p>
+            </div>
+          </section>
+
+          <section class="dd-panel" id="dd-optimal" role="tabpanel" aria-labelledby="dd-tab-optimal">
+            <figure class="dd-media">
+              <video class="dd-video" src="assets/swimmer-optimal-stroke.mp4" poster="assets/swimmer-optimal-stroke-poster.jpg"
+                     width="1600" height="1024" muted loop playsinline controls preload="none"
+                     aria-label="Animation comparing the most efficient stroke of Purcell's swimmer with the best square stroke at the same power. The optimized stroke is 69 percent more efficient."></video>
+              <figcaption>The most efficient stroke (top, E&nbsp;=&nbsp;0.0131) against the best Purcell square (bottom, E&nbsp;=&nbsp;0.0077) at the same power. The insets show each stroke in the plane of the two hinge angles.</figcaption>
+            </figure>
+            <div class="dd-text">
+              <h4>Reproducing the optimal strokes of Purcell's swimmer</h4>
+              <p>Before trusting new results, I reproduced the two papers they build on: Becker, Koehler &amp; Stone, who worked out how Purcell's swimmer moves, and Tam &amp; Hosoi, who found its optimal strokes.</p>
+              <ul class="points">
+                <li>Implemented Cox's slender-body model with the link-to-link interactions (Gauss quadrature, with a Duffy transform at the hinges) and integrated strokes spectrally. Results agree with an independent DOP853 integration to 10 digits.</li>
+                <li>Optimized the stroke and the link ratio with BFGS over the paper's Fourier series, and cross-checked the optima with a purely geometric description of the stroke.</li>
+                <li>Reproduced every quoted number, including the maximum efficiency (0.01307 against 0.0130 published, at link ratio η&nbsp;=&nbsp;0.748) and the <strong>69%</strong> gain over the best Purcell square.</li>
+                <li>Documented where the published results differ, such as the one-term Fourier stroke, which falls 1.84% short of the optimum rather than "within 1%".</li>
+              </ul>
+              <ul class="dd-links">
+                <li><a href="https://doi.org/10.1103/PhysRevLett.98.068105" target="_blank" rel="noopener">Tam &amp; Hosoi, Phys. Rev. Lett. 98, 068105 (2007)</a></li>
+                <li><a href="https://doi.org/10.1017/S0022112003005184" target="_blank" rel="noopener">Becker, Koehler &amp; Stone, J. Fluid Mech. 490, 15 (2003)</a></li>
+                <li><a href="https://doi.org/10.1119/1.10903" target="_blank" rel="noopener">Purcell, "Life at low Reynolds number" (1977)</a></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="dd-panel" id="dd-rl" role="tabpanel" aria-labelledby="dd-tab-rl">
+            <figure class="dd-media">
+              <video class="dd-video" src="assets/swimmer-rl-gaits.mp4" poster="assets/swimmer-rl-gaits-poster.png"
+                     width="1000" height="840" muted loop playsinline controls preload="none"
+                     aria-label="Animation of eight swimmers that learned their gaits: 3, 4, 5 and 6 links, moving one hinge per action (left column) or several hinges per action (right column). The several-hinge swimmers with more links travel farthest."></video>
+              <figcaption>Gaits learned by Q-learning for 3 to 6 links, on one clock. Left: one hinge moves per action. Right: several hinges may move together. Red joints are swinging, + marks the centroid, and V is the swimming speed.</figcaption>
+            </figure>
+            <div class="dd-text">
+              <h4>Multi-link swimmers that learn their own gaits</h4>
+              <p>Following Qin, Zou, Zhu &amp; Pak (2023), a swimmer of 3 to 6 links at zero Reynolds number learns to swim by tabular Q-learning. It knows nothing about Purcell's stroke or the scallop theorem and is rewarded only for moving forward.</p>
+              <ul class="points">
+                <li>Built the N-link resistive force theory model and tabulated the motion of every shape and action once (DOP853, relative tolerance 10<sup>−12</sup>), so 100 learning trials per case run in about ten minutes. Independent physics checks agree to 10<sup>−13</sup> or better.</li>
+                <li>Compared two kinds of action: one hinge at a time, or several at once. With one hinge, speed levels off near 0.0098 as links are added. With several, it more than doubles, from 0.0076 at 3 links to 0.0170 at 6.</li>
+                <li>Reproduced the published speeds of all eight swimmers to within 0.5%. A three-link swimmer finds Purcell's stroke after a median of 5 actions.</li>
+                <li>Showed why longer swimmers learn less consistently: the reward depends on the body's orientation, which the learner cannot see. Resetting the pose every 50 actions makes the published gait win 95 to 100 of 100 trials in seven of the eight cases.</li>
+              </ul>
+              <ul class="dd-links">
+                <li><a href="https://doi.org/10.1063/5.0140662" target="_blank" rel="noopener">Qin, Zou, Zhu &amp; Pak, Phys. Fluids 35, 032003 (2023)</a></li>
+              </ul>
+            </div>
+          </section>
+        </div>
 
         <div class="project-grid">
           <!-- Spray -->
@@ -592,6 +654,6 @@
     </div>
   </footer>
 
-  <script src="assets/main.js?v=2" defer></script>
+  <script src="assets/main.js?v=3" defer></script>
 </body>
 </html>
