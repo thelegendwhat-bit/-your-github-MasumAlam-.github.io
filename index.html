@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masum Alam · Computational Fluid Dynamics</title>
+  <meta name="description" content="Masum Alam is an M.Sc. student in Mechanical Engineering at Kansas State University working on computational fluid dynamics, fluid–structure interaction and machine learning for flows.">
+  <meta name="author" content="Masum Alam">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Masum Alam · Computational Fluid Dynamics">
+  <meta property="og:description" content="M.Sc. Mechanical Engineering, Kansas State University. Microswimmers, spray modeling, fluid–structure interaction.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b88'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='600' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Masum Alam",
+    "jobTitle": "Graduate Research Assistant",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Kansas State University" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bangladesh University of Engineering and Technology" },
+    "email": "mailto:masum@ksu.edu",
+    "address": { "@type": "PostalAddress", "addressLocality": "Manhattan", "addressRegion": "KS", "addressCountry": "US" },
+    "sameAs": ["https://www.linkedin.com/in/masum-alam-riyad"],
+    "knowsAbout": ["Computational Fluid Dynamics", "Fluid-Structure Interaction", "Reduced Order Modeling", "Machine Learning"]
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="brand" aria-label="Masum Alam, back to top">
+        <span class="brand-mark" aria-hidden="true">MA</span>
+        <span class="brand-name">Masum Alam</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="status"><span class="pulse" aria-hidden="true"></span>Applying to Ph.D. programs for Fall 2027</p>
+          <h1>Masum Alam</h1>
+          <p class="role">M.Sc. Mechanical Engineering · Kansas State University</p>
+          <p class="lede">I build computational models of fluids and the bodies that move through them, from microswimmers in Stokes flow to spray droplets and ship hulls.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:masum@ksu.edu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+              masum@ksu.edu
+            </a>
+            <a class="btn" href="assets/Masum_Alam_CV.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 19h14" /></svg>
+              Download CV
+            </a>
+            <a class="btn btn-icon" href="https://www.linkedin.com/in/masum-alam-riyad" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="flow-caption" aria-hidden="true">tracer particles · flow past a cylinder</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">About</p>
+          <h2>Simulation first, validation always</h2>
+          <p>I'm a master's student in Mechanical Engineering at Kansas State University, where I work with Dr.&nbsp;Mingjun Wei in the Department of Mechanical and Nuclear Engineering. My research is computational fluid dynamics: I model flows that carry particles, droplets and moving bodies, and I check each model against published data before I trust what it says.</p>
+          <p>Right now that means NSF-funded work on microswimmers, small jointed swimmers that move through fluid where viscosity dominates and inertia barely matters. I derive their equations of motion, write the solvers in Python, run fluid–structure interaction simulations in COMSOL and Ansys Fluent, and use machine learning to search for better swimming gaits. In summer 2026 I also modeled spray plumes from commercial nozzles on a USDA-funded project.</p>
+          <p>I came to fluid mechanics through ships. My B.Sc. is in Naval Architecture and Marine Engineering from BUET in Dhaka, where I simulated flow around a container ship hull, designed a 1,500&nbsp;TEU vessel, and wrote a thesis on harvesting wave energy with a piezoelectric buoy. Between degrees I spent a year as a fire safety engineer in Bangladesh.</p>
+
+          <h3 class="sub">Research interests</h3>
+          <ul class="chips">
+            <li>Computational fluid dynamics</li>
+            <li>Fluid–structure interaction</li>
+            <li>Low-Reynolds-number locomotion</li>
+            <li>Droplet-laden &amp; multiphase flows</li>
+            <li>Reduced-order modeling</li>
+            <li>Machine learning for fluids</li>
+          </ul>
+        </div>
+
+        <aside class="facts reveal" aria-label="At a glance">
+          <div class="avatar" aria-hidden="true">MA</div>
+          <dl>
+            <div><dt>Now</dt><dd>M.Sc. Mechanical Engineering, Kansas State University</dd></div>
+            <div><dt>Advisor</dt><dd>Dr. Mingjun Wei</dd></div>
+            <div><dt>GPA</dt><dd>4.00 / 4.00</dd></div>
+            <div><dt>Funding</dt><dd>NSF CBET 2328027</dd></div>
+            <div><dt>Graduating</dt><dd>April 2027</dd></div>
+            <div><dt>Based in</dt><dd>Manhattan, Kansas</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Research &amp; projects</p>
+          <h2>What I've worked on</h2>
+          <p class="section-intro">Three years of simulation work on flows with particles, droplets and moving bodies, plus the naval architecture projects that got me started.</p>
+        </header>
+
+        <!-- Featured -->
+        <article class="project featured reveal">
+          <figure class="project-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Diagram of a three-link microswimmer with joint angles and its curved path">
+              <g class="ill-faint">
+                <path d="M0 40 C 80 32, 160 48, 320 38" />
+                <path d="M0 70 C 90 62, 170 80, 320 68" />
+                <path d="M0 160 C 90 152, 170 170, 320 158" />
+                <path d="M0 186 C 80 180, 180 194, 320 184" />
+              </g>
+              <path class="ill-path" d="M28 150 C 80 132, 120 150, 170 138 S 260 112, 300 84" />
+              <path class="ill-arrowhead" d="M300 84 l-10 1 l5 8 z" />
+              <g class="ill-swimmer">
+                <line x1="92" y1="112" x2="140" y2="90" class="arm" />
+                <line x1="140" y1="90" x2="196" y2="92" class="body" />
+                <line x1="196" y1="92" x2="240" y2="116" class="arm" />
+                <circle cx="140" cy="90" r="5.5" class="joint" />
+                <circle cx="196" cy="92" r="5.5" class="joint" />
+              </g>
+              <g class="ill-angle">
+                <path d="M118 90 A 22 22 0 0 0 120 99" />
+                <path d="M218 92 A 22 22 0 0 1 216 102" />
+                <text x="104" y="84">θ₁</text>
+                <text x="222" y="86">θ₂</text>
+              </g>
+              <text class="ill-label" x="28" y="172">net displacement per gait cycle</text>
+            </svg>
+            <figcaption>
+              <dl class="art-stats">
+                <div><dt>+25%</dt><dd>propulsive efficiency after geometry optimization</dd></div>
+                <div><dt>2</dt><dd>swimmer designs: Purcell's three-link and our TASH</dd></div>
+                <div><dt>Rank 5</dt><dd>local controllability of TASH from second-order Lie brackets</dd></div>
+              </dl>
+            </figcaption>
+          </figure>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="badge">NSF CBET 2328027</span>
+              <span>Aug 2024 – present</span>
+              <span>Kansas State University</span>
+            </div>
+            <h3>Controllable microswimmers in Stokes and Navier–Stokes flow</h3>
+            <p>How should a small jointed swimmer be shaped, and how should it move its joints, to travel efficiently through viscous fluid? I study Purcell's three-link swimmer and a new three-arm single-hinge (TASH) design of our own.</p>
+            <ul class="points">
+              <li>Derived the equations of motion from resistive force theory and solved them in Python with an adaptive high-order integrator (DOP853). Verified the solver by reproducing published results for Purcell's swimmer near a wall.</li>
+              <li>Showed the TASH design is locally controllable using Lie brackets (rank 5 at second order) and mapped net displacement and rotation per gait cycle in shape space.</li>
+              <li>Designed the 3D swimmer in SolidWorks and built FSI models in COMSOL Multiphysics and Ansys Fluent. Geometry optimization raised propulsive efficiency by <strong>25%</strong>.</li>
+              <li>Wrote a CFD code and a reinforcement learning model in Python that predicts optimized swimming gaits.</li>
+            </ul>
+            <p class="outcome">Presented at the APS Division of Fluid Dynamics Annual Meeting, November 2026.</p>
+            <ul class="tags">
+              <li>Python</li><li>COMSOL</li><li>Ansys Fluent</li><li>SolidWorks</li><li>Reinforcement learning</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <!-- Spray -->
+          <article class="project reveal">
+            <figure class="project-art">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Spray nozzle releasing a widening cone of droplets">
+                <line class="ill-dash" x1="58" y1="90" x2="310" y2="90" />
+                <path class="ill-cone" d="M58 90 L310 28 M58 90 L310 152" />
+                <rect class="ill-solid" x="18" y="79" width="34" height="22" rx="4" />
+                <path class="ill-solid" d="M52 84 L60 88 L60 92 L52 96 Z" />
+                <g class="ill-drops">
+                  <circle cx="80" cy="90" r="2.2"/><circle cx="92" cy="84" r="1.8"/><circle cx="95" cy="97" r="2"/>
+                  <circle cx="110" cy="88" r="2.6"/><circle cx="118" cy="79" r="1.6"/><circle cx="122" cy="101" r="2.1"/>
+                  <circle cx="138" cy="92" r="3"/><circle cx="142" cy="73" r="1.9"/><circle cx="150" cy="107" r="2.4"/>
+                  <circle cx="165" cy="84" r="2.2"/><circle cx="170" cy="65" r="1.7"/><circle cx="176" cy="113" r="2.8"/>
+                  <circle cx="190" cy="96" r="3.2"/><circle cx="196" cy="59" r="2"/><circle cx="205" cy="121" r="2.3"/>
+                  <circle cx="212" cy="76" r="2.6"/><circle cx="225" cy="104" r="3.4"/><circle cx="232" cy="52" r="1.8"/>
+                  <circle cx="238" cy="130" r="2.2"/><circle cx="250" cy="86" r="2.9"/><circle cx="258" cy="64" r="2.1"/>
+                  <circle cx="262" cy="117" r="3"/><circle cx="272" cy="139" r="1.9"/><circle cx="280" cy="45" r="2.4"/>
+                  <circle cx="288" cy="98" r="3.5"/><circle cx="292" cy="72" r="2.2"/><circle cx="296" cy="126" r="2.7"/>
+                  <circle cx="304" cy="108" r="1.8"/><circle cx="300" cy="54" r="1.6"/>
+                </g>
+                <text class="ill-label" x="200" y="172">centerline</text>
+              </svg>
+            </figure>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">USDA funded</span>
+                <span>May – Aug 2026</span>
+              </div>
+              <h3>Spray characterization of aerosol delivery systems</h3>
+              <ul class="points">
+                <li>Simulated spray plumes from two commercial nozzles in Ansys Fluent with the Discrete Phase Model (Lagrangian droplet tracking) on a 2D axisymmetric domain.</li>
+                <li>Matched the measured ~410&nbsp;Pa centerline dynamic pressure from published experiments. A mesh study (7,500 vs. 16,000 cells) traced the remaining radial mismatch to the droplet dispersion model, not resolution.</li>
+                <li>Compared droplet size and mass deposition at four operating pressures and found the setting with <strong>15%</strong> more uniform deposition.</li>
+              </ul>
+              <ul class="tags"><li>Ansys Fluent</li><li>DPM</li><li>Euler–Lagrange</li><li>LaTeX report</li></ul>
+            </div>
+          </article>
+
+          <!-- Wave energy -->
+          <article class="project reveal">
+            <figure class="project-art">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Buoy floating on ocean waves with a voltage symbol">
+                <path class="ill-water" d="M0 112 Q 40 92 80 112 T 160 112 T 240 112 T 320 112 L320 180 L0 180 Z" />
+                <path class="ill-wave" d="M0 112 Q 40 92 80 112 T 160 112 T 240 112 T 320 112" />
+                <path class="ill-faint" d="M0 140 Q 40 126 80 140 T 160 140 T 240 140 T 320 140" />
+                <line class="ill-mast" x1="160" y1="96" x2="160" y2="58" />
+                <circle class="ill-light" cx="160" cy="54" r="5" />
+                <rect class="ill-solid" x="143" y="94" width="34" height="28" rx="9" />
+                <g class="ill-piezo"><line x1="152" y1="101" x2="152" y2="115"/><line x1="158" y1="101" x2="158" y2="115"/><line x1="164" y1="101" x2="164" y2="115"/><line x1="170" y1="101" x2="170" y2="115"/></g>
+                <path class="ill-bolt" d="M206 38 L192 62 L203 62 L196 82 L216 54 L204 54 L212 38 Z" />
+                <text class="ill-label" x="224" y="64">935.9 mV</text>
+              </svg>
+            </figure>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">B.Sc. thesis</span>
+                <span>Apr 2022 – Apr 2023</span>
+                <span>BUET</span>
+              </div>
+              <h3>Wave energy harvesting with a piezoelectric buoy</h3>
+              <ul class="points">
+                <li>Built a theoretical model in MATLAB Simulink that predicts harvested voltage with 87% accuracy, using wave data from several sites in the Bay of Bengal.</li>
+                <li>Deep-water sites produced <strong>30%</strong> more voltage than shallow ones, and July produced <strong>56%</strong> more than January, peaking at 935.9&nbsp;mV.</li>
+                <li>Led to a conference paper and a poster at ICME 2023.</li>
+              </ul>
+              <ul class="tags"><li>MATLAB</li><li>Simulink</li><li>Ocean wave data</li></ul>
+            </div>
+          </article>
+
+          <!-- Container vessel -->
+          <article class="project reveal">
+            <figure class="project-art">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Side view of a container ship with stacked containers">
+                <path class="ill-faint" d="M0 132 Q 30 126 60 132 T 120 132 T 180 132 T 240 132 T 300 132 T 360 132" />
+                <path class="ill-solid" d="M18 98 L302 98 L292 120 Q 288 128 278 128 L44 128 Q 26 126 20 112 Z" />
+                <rect class="ill-super" x="34" y="56" width="26" height="42" rx="2" />
+                <rect class="ill-super" x="30" y="50" width="34" height="8" rx="2" />
+                <rect class="ill-solid" x="40" y="36" width="9" height="14" rx="1" />
+                <g class="ill-box-a">
+                  <rect x="72" y="84" width="20" height="13"/><rect x="116" y="84" width="20" height="13"/><rect x="160" y="84" width="20" height="13"/><rect x="204" y="84" width="20" height="13"/><rect x="248" y="84" width="20" height="13"/>
+                  <rect x="94" y="70" width="20" height="13"/><rect x="138" y="70" width="20" height="13"/><rect x="182" y="70" width="20" height="13"/><rect x="226" y="70" width="20" height="13"/>
+                </g>
+                <g class="ill-box-b">
+                  <rect x="94" y="84" width="20" height="13"/><rect x="138" y="84" width="20" height="13"/><rect x="182" y="84" width="20" height="13"/><rect x="226" y="84" width="20" height="13"/><rect x="270" y="84" width="20" height="13"/>
+                  <rect x="72" y="70" width="20" height="13"/><rect x="116" y="70" width="20" height="13"/><rect x="160" y="70" width="20" height="13"/><rect x="204" y="70" width="20" height="13"/><rect x="248" y="70" width="20" height="13"/>
+                </g>
+                <text class="ill-label" x="18" y="160">Chittagong → Tuas, 1,500 TEU</text>
+              </svg>
+            </figure>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">Capstone design</span>
+                <span>Apr 2021 – Apr 2022</span>
+                <span>BUET</span>
+              </div>
+              <h3>Design of a 1,500 TEU ocean-going container vessel</h3>
+              <ul class="points">
+                <li>Contract design for the Chittagong (Bangladesh) to Tuas (Singapore) route, meeting the owner's speed and deadweight requirements.</li>
+                <li>Drew the general arrangement, lines plan, shell expansion, scantlings, and engine and propeller drawings. Checked IMO intact stability and ran a structural model in Abaqus.</li>
+                <li>Optimizing the main dimensions cut the estimated build cost by about <strong>8%</strong>. 3D-printed a scale model.</li>
+              </ul>
+              <ul class="tags"><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li><li>Abaqus</li></ul>
+            </div>
+          </article>
+
+          <!-- KCS hull -->
+          <article class="project reveal">
+            <figure class="project-art">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Ship hull profile with streamlines flowing along it">
+                <path class="ill-wave" d="M0 84 Q 20 80 40 84 T 80 84 T 120 84 T 160 84 T 200 84 T 240 84 T 280 82 Q 296 76 312 84" />
+                <path class="ill-solid" d="M40 70 L276 70 Q 300 70 304 86 Q 306 100 296 110 Q 250 124 120 122 Q 60 120 46 108 Q 38 98 40 70 Z" />
+                <g class="ill-stream">
+                  <path d="M0 132 Q 60 136 120 134 T 250 128 Q 290 122 320 112" />
+                  <path d="M0 146 Q 80 150 160 146 T 320 132" />
+                  <path d="M0 160 Q 100 164 200 160 T 320 150" />
+                </g>
+                <path class="ill-arrowhead" d="M320 112 l-10 -1 l3 9 z" />
+                <text class="ill-label" x="16" y="56">Fn = U / √(gL)</text>
+              </svg>
+            </figure>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="badge">CFD</span>
+                <span>May – Aug 2020</span>
+                <span>BUET</span>
+              </div>
+              <h3>Ship resistance, sinkage and trim in different sea conditions</h3>
+              <ul class="points">
+                <li>Simulated turbulent flow around the KRISO Container Ship (KCS) hull across a range of Froude numbers in STAR-CCM+.</li>
+                <li>Used the SIMPLE algorithm for pressure–velocity coupling and the DFBI module so the hull could sink and trim freely.</li>
+              </ul>
+              <ul class="tags"><li>STAR-CCM+</li><li>SIMPLE</li><li>DFBI</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Publications &amp; presentations</p>
+          <h2>Papers and talks</h2>
+        </header>
+        <ol class="pubs reveal">
+          <li>
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-title">Redesigning a three-link micro swimmer for improved dynamic behavior</p>
+              <p class="pub-authors"><strong>M. Alam</strong>, M. H. Heidarshenas, M. Wei</p>
+              <p class="pub-venue">American Physical Society, Division of Fluid Dynamics Annual Meeting · Orlando, FL · Nov 2026</p>
+              <span class="pub-type">Talk</span>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-title">Viscosity-controlled regime transitions in the electrowetting of sessile droplets</p>
+              <p class="pub-authors">M. H. Heidarshenas, <strong>M. Alam</strong>, M. Wei, X. J. Xin</p>
+              <p class="pub-venue">American Physical Society, Division of Fluid Dynamics Annual Meeting · Orlando, FL · Nov 2026</p>
+              <span class="pub-type">Talk</span>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2026</span>
+            <div>
+              <p class="pub-title">F-waP: A browser-based ECG preprocessing platform for R-peak benchmarking and rule-based P-QRS-T visualization</p>
+              <p class="pub-authors"><strong>M. Alam</strong> (co-author)</p>
+              <p class="pub-venue">IEEE COMPAS 2026 · Dhaka, Bangladesh · Oct 2026</p>
+              <span class="pub-type">Conference paper · accepted</span>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2023</span>
+            <div>
+              <p class="pub-title">An overview of wave energy harvesting technology: types and mechanisms</p>
+              <p class="pub-authors">A. R. Rakib, <strong>M. Alam</strong>, Z. I. Awal</p>
+              <p class="pub-venue">14th International Conference on Mechanical Engineering (ICME) · Dhaka · Dec 2023</p>
+              <span class="pub-type">Conference paper</span>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2023</span>
+            <div>
+              <p class="pub-title">A mathematical formulation of predicting the generated voltage using piezoelectric device harnessed in different wave conditions</p>
+              <p class="pub-authors">A. R. Rakib, <strong>M. Alam</strong>, Z. I. Awal</p>
+              <p class="pub-venue">14th International Conference on Mechanical Engineering (ICME) · Dhaka · Dec 2023</p>
+              <span class="pub-type">Poster</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Research, teaching and industry</h2>
+        </header>
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="tl-head">
+              <div>
+                <h3>Graduate Research Assistant</h3>
+                <p class="org">Kansas State University · Dept. of Mechanical &amp; Nuclear Engineering</p>
+              </div>
+              <span class="when">Aug 2024 – present</span>
+            </div>
+            <p>Microswimmer dynamics and fluid–structure interaction with Dr. Mingjun Wei, funded by NSF CBET Award 2328027. See <a href="#research">Research</a> for details.</p>
+          </li>
+          <li class="reveal">
+            <div class="tl-head">
+              <div>
+                <h3>Graduate Teaching Assistant</h3>
+                <p class="org">Kansas State University · ME 512 Engineering Dynamics, ME 571 Fluid Mechanics, ME 573 Heat Transfer</p>
+              </div>
+              <span class="when">Aug 2025 – present</span>
+            </div>
+            <ul class="points">
+              <li>Teach, grade, proctor exams and prepare study material for 160+ students.</li>
+              <li>Students I mentored raised their course grades by 30% by the end of the semester.</li>
+              <li>Built interactive lecture slides that cut the instructor's preparation time.</li>
+            </ul>
+          </li>
+          <li class="reveal">
+            <div class="tl-head">
+              <div>
+                <h3>Fire Safety Engineer</h3>
+                <p class="org">Reactron Bangladesh Pvt. Ltd. (consulting) · Bangladesh</p>
+              </div>
+              <span class="when">Aug 2023 – Aug 2024</span>
+            </div>
+            <p>Designed the fire detection, alarm and suppression systems and wrote the Emergency Response Plan for a 60,000&nbsp;sq&nbsp;ft BSEC industrial facility with about 350 occupants, following BNBC 2020 and NFPA 13.</p>
+            <ul class="stat-row" aria-label="Project scope">
+              <li><strong>8</strong> fire zones</li>
+              <li><strong>12</strong> hydrants</li>
+              <li><strong>450</strong> sprinklers</li>
+              <li><strong>4</strong> evacuation routes</li>
+            </ul>
+          </li>
+          <li class="reveal">
+            <div class="tl-head">
+              <div>
+                <h3>Industrial Trainee</h3>
+                <p class="org">Chittagong Dry Dock Ltd. · Bangladesh</p>
+              </div>
+              <span class="when">Nov – Dec 2022</span>
+            </div>
+            <ul class="points">
+              <li>Assessed the yard's compliance with MARPOL and green shipbuilding standards and identified 6 gaps.</li>
+              <li>Proposed a sprinkler-based dust suppression system for a 5-acre open yard, estimated to cut airborne dust by about 60%. Won <strong>Best Project</strong> among 15 internship projects.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Degrees</h2>
+        </header>
+        <div class="edu-grid">
+          <article class="edu reveal">
+            <p class="when">Expected April 2027</p>
+            <h3>M.Sc. Mechanical Engineering</h3>
+            <p class="org">Kansas State University · Manhattan, KS</p>
+            <dl class="edu-facts">
+              <div><dt>GPA</dt><dd>4.00 / 4.00</dd></div>
+              <div><dt>Advisor</dt><dd>Dr. Mingjun Wei</dd></div>
+            </dl>
+            <p class="course-label">Selected coursework</p>
+            <ul class="tags"><li>Reduced Order Modeling</li><li>Intermediate Dynamics</li><li>Machine Learning</li><li>BioMEMS</li></ul>
+          </article>
+          <article class="edu reveal">
+            <p class="when">May 2023</p>
+            <h3>B.Sc. Naval Architecture &amp; Marine Engineering</h3>
+            <p class="org">Bangladesh University of Engineering and Technology (BUET) · Dhaka</p>
+            <dl class="edu-facts">
+              <div><dt>Thesis</dt><dd>Wave energy harvesting with a piezoelectric buoy</dd></div>
+              <div><dt>Award</dt><dd>Technical Scholarship, 2017–2023</dd></div>
+            </dl>
+            <p class="course-label">Selected coursework</p>
+            <ul class="tags"><li>Intermediate Fluid Mechanics</li><li>Computational Fluid Dynamics</li><li>Vibration &amp; Control</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Skills</p>
+          <h2>Tools and methods</h2>
+        </header>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Simulation</h3>
+            <ul class="tags"><li>Ansys Fluent (DPM, FSI)</li><li>Ansys Mechanical</li><li>COMSOL Multiphysics</li><li>STAR-CCM+</li><li>Abaqus CAE</li><li>Simulink</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Programming &amp; data</h3>
+            <ul class="tags"><li>Python (NumPy, SciPy, scikit-learn)</li><li>MATLAB</li><li>C++</li><li>Fortran</li><li>Tecplot 360</li><li>LaTeX</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Numerical methods</h3>
+            <ul class="tags"><li>CFD</li><li>Fluid–structure interaction</li><li>Lagrangian particle tracking</li><li>Resistive force theory</li><li>Geometric control theory</li><li>Adaptive Runge–Kutta (DOP853)</li><li>Reinforcement learning</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Design</h3>
+            <ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>Rhino</li><li>MAXSURF</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Laboratory</h3>
+            <ul class="tags"><li>Capillary &amp; rotational viscometers</li><li>Flow visualization</li><li>Venturi apparatus</li><li>Oscilloscope</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Systems</h3>
+            <ul class="tags"><li>Linux</li><li>macOS</li><li>Microsoft Office</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONORS & LEADERSHIP -->
+    <section class="section" id="honors">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="eyebrow">Honors &amp; awards</p>
+          <h2>Recognition</h2>
+          <ul class="dated-list">
+            <li><span>Graduate Student of the Month, Dept. of Mechanical &amp; Nuclear Engineering, Kansas State University</span><span class="when">Jan 2026</span></li>
+            <li><span>Fellowship Grant, Kansas State University</span><span class="when">Aug 2024</span></li>
+            <li><span>Best Project Award (1 of 15), Chittagong Dry Dock</span><span class="when">2022</span></li>
+            <li><span>Champion, Inter-University Math Olympiad, BUET Math Festival</span><span class="when">2018</span></li>
+            <li><span>Technical Scholarship, BUET</span><span class="when">2017 – 2023</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Leadership &amp; service</p>
+          <h2>Beyond the lab</h2>
+          <ul class="dated-list">
+            <li><span>Group Leader, International Buddies (iBuddies), Kansas State University</span><span class="when">Aug 2026 – now</span></li>
+            <li><span>Sports Coordinator, International Coordinating Council, Kansas State University</span><span class="when">2025 – 2026</span></li>
+            <li><span>CAD Designer, Wildcat Robotics, Kansas State University</span><span class="when"></span></li>
+            <li><span>Volunteer, Red Cross Blood Drive</span><span class="when">Jan 2026</span></li>
+            <li><span>Assistant General Secretary, BUET Career Club</span><span class="when">2022 – 2023</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let's talk</h2>
+            <p>I'm glad to hear about Ph.D. openings, research collaborations, or anything on CFD and fluid–structure interaction. Email is the fastest way to reach me.</p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <a href="mailto:masum@ksu.edu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+                <span><small>Email</small>masum@ksu.edu</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/masum-alam-riyad" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                <span><small>LinkedIn</small>masum-alam-riyad</span>
+              </a>
+            </li>
+            <li>
+              <a href="assets/Masum_Alam_CV.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 19h14" /></svg>
+                <span><small>CV</small>Download PDF</span>
+              </a>
+            </li>
+            <li>
+              <div class="static">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                <span><small>Location</small>Manhattan, Kansas</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Masum Alam</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js?v=2" defer></script>
+</body>
+</html>
